@@ -1,0 +1,1 @@
+SELECT campaign,day,avg(spend) OVER w mean_daily_spend,sum(revenue) OVER w/nullif(sum(spend) OVER w,0) rolling_roas FROM facts WINDOW w AS (PARTITION BY campaign ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) ORDER BY campaign,day;
